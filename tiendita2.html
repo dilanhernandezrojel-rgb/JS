@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <title>PRACTICAS JAVASCRIPT</title>
+</head>
+<body>
+
+    <nav class="navbar md:navbar-expand bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="img/aqua1.webp" alt="Bootstrap" width="30" height="24">
+                Tiendita
+            </a>
+        </div>
+    </nav>
+
+    <div class="d-flex" style="min-height: 100vh">
+    <nav class="d-flex flex-column flex-shrink-0 p-3 bg-body border-end" style="width: 260px" aria-label="Main navigation">
+        <a href="index.html" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none fs-5 fw-semibold">
+            <h3>MENU</h3>
+        </a>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a class="nav-link" href="tiendita.html">Producto</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="tiendita2.html">Categoria</a></li>
+        </ul>
+    </nav>
+    <main class="flex-grow-1 p-4">
+        <div class="container p-4 mt-5 card bg-inverse">
+        <h1 class="text-center fg-black">Tiendita</h1><br>
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn-solid btn-styled theme-primary w-25" data-bs-toggle="dialog" data-bs-target="#addcategoria"><i class="bi bi-bag-plus-fill"></i>Agregar</button>
+        </div>
+        
+        <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>CATEGORIA</td>
+                <td>MODIFICAR</td>
+            </tr>
+
+            <tbody id="obtenercategorias">
+
+            </tbody>
+        </table>
+
+    </div>
+
+
+        <dialog class="dialog" id="addcategoria">
+    <div class="dialog-header">
+        <h1 class="dialog-title">Agregar producto</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+        <h3>CATEGORIA</h3>
+        <input type="text" id="nombre" class="form-control"><br>
+    </div>
+    <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog"><i class="bi bi-x-lg"></i>Cancelar</button>
+        <button type="button" class="btn-solid theme-success" id="btnSave"><i class="bi bi-floppy2"></i>Guardar</button>
+    </div>
+    </dialog>
+
+    <dialog class="dialog" id="editcategoria">
+    <div class="dialog-header">
+        <h1 class="dialog-title">Editar producto</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+        <h3>CATEGORIA</h3>
+        <input type="text" id="nombree" class="form-control"><br>
+    </div>
+    <div class="dialog-footer">
+        <input type="hidden" id="posicion">
+        <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog"><i class="bi bi-x-lg"></i>Cancelar</button>
+        <button type="button" class="btn-solid theme-success" id="btnEdit"><i class="bi bi-floppy2"></i>Guardar</button>
+    </div>
+    </dialog>
+    </main>
+    </div>
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/sweetalert2.all.min.js"></script>
+    <script src="js/tiendita2.js"></script>
+</body>
+</html>

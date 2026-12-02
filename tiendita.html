@@ -8,6 +8,7 @@
     <title>PRACTICAS JAVASCRIPT</title>
 </head>
 <body>
+
     <nav class="navbar md:navbar-expand bg-primary">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
@@ -17,19 +18,38 @@
         </div>
     </nav>
 
-    <div class="container p-4 mt-5 card bg-inverse">
+    <div class="d-flex" style="min-height: 100vh">
+    <nav class="d-flex flex-column flex-shrink-0 p-3 bg-body border-end" style="width: 260px" aria-label="Main navigation">
+        <a href="index.html" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none fs-5 fw-semibold">
+            <h3>MENU</h3>
+        </a>
+        <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="tiendita.html">Producto</a></li>
+        <li class="nav-item"><a class="nav-link" href="tiendita2.html">Categoria</a></li>
+        </ul>
+    </nav>
+    <main class="flex-grow-1 p-4">
+        <div class="container p-4 mt-5 card bg-inverse">
         <h1 class="text-center fg-black">Tiendita</h1><br>
         <div class="d-flex justify-content-end">
+            <input type="text" id="busquedaGeneral" class="form-control"
+            placeholder="Buscar en todos los campos...">
+            <select id="categoriaFiltro" class="form-control">
+                <option value="">Todas las categorías</option>
+            </select>
             <button type="button" class="btn-solid btn-styled theme-primary w-25" data-bs-toggle="dialog" data-bs-target="#addproducto"><i class="bi bi-bag-plus-fill"></i>Agregar</button>
         </div>
+
+        
         
         <table class="table table-striped table-hover mt-3">
             <tr class="text-center">
+                <td>IMAGEN</td>
                 <td>PRODUCTO</td>
                 <td>PRECIO</td>
                 <td>STOCK</td>
-                <td>CANTIDAD</td>
-                
+                <td>CATEGORIA</td>
+                <td>MODIFICAR</td>
             </tr>
             <tbody id="obtenerproductos">
 
@@ -38,7 +58,7 @@
     </div>
 
 
-        <dialog class="dialog" id="addproducto">
+    <dialog class="dialog" id="addproducto" onloadeddata="cargarCategorias()">
     <div class="dialog-header">
         <h1 class="dialog-title">Agregar producto</h1>
         <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -50,6 +70,11 @@
         <input type="text" id="precio" class="form-control"><br> 
         <h3>STOCK</h3>
         <input type="number" id="stock" class="form-control" value="1" min="0"><br>
+        <h3>CATEGORIA</h3>
+        <select id="obtenercategorias" class="text-center form-control">
+        </select>
+        <h3>IMAGEN</h3>
+        <input class="form-control" type="file" id="imagen">
     </div>
     <div class="dialog-footer">
         <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog"><i class="bi bi-x-lg"></i>Cancelar</button>
@@ -69,6 +94,11 @@
         <input type="text" id="precioe" class="form-control"><br> 
         <h3>STOCK</h3>
         <input type="number" id="stocke" class="form-control" value="1" min="0"><br>
+        <h3>CATEGORIA</h3>
+        <select id="obtenercategoriase" class="text-center form-control">
+        </select>
+        <h3>IMAGEN</h3>
+        <input class="form-control" type="file" id="imagene">
     </div>
     <div class="dialog-footer">
         <input type="hidden" id="posicion">
@@ -77,6 +107,12 @@
     </div>
     </dialog>
 
+    </main>
+    </div>
+
+    
+
+    
 
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
     <script src="js/sweetalert2.all.min.js"></script>
